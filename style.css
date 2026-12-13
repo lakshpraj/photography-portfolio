@@ -114,3 +114,45 @@ textarea{min-height:120px;resize:vertical}
 .reach-item:hover{border-color:var(--accent)}
 footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:.92rem}
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+/* ============ Intro splash animation ============ */
+.splash{position:fixed;inset:0;z-index:100;display:grid;place-items:center;overflow:hidden;
+  animation:gone .01s linear 3.2s forwards}
+.pn{position:absolute;left:0;right:0;height:50.5%;background:#12161C;z-index:0;
+  animation-duration:.85s;animation-timing-function:cubic-bezier(.77,0,.18,1);animation-delay:2.35s;animation-fill-mode:forwards}
+.pn.t{top:0;animation-name:openTop}
+.pn.b{bottom:0;animation-name:openBot}
+.s-in{position:relative;z-index:1;text-align:center;animation:fadeOut .35s ease 2.1s forwards}
+.mark{font:800 clamp(2.8rem,13vw,7.5rem)/1 var(--head);color:#EEF0F2;letter-spacing:-.02em;white-space:nowrap}
+.mark span{display:inline-block;opacity:0;transform:translateY(46px) scale(.9);filter:blur(14px);
+  animation:letter .8s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(.35s + var(--i) * .08s)}
+.mark .dot{color:var(--film);animation-name:letter,pulse;animation-duration:.8s,.7s;animation-delay:calc(.35s + var(--i) * .08s),1.4s}
+.tag{margin:18px 0 0;font:600 .85rem var(--body);color:#9AA5B1;letter-spacing:.2em;opacity:0;
+  animation:tagIn 1s ease 1.2s forwards}
+.ring{position:absolute;left:50%;top:50%;width:40vmin;height:40vmin;margin:-20vmin 0 0 -20vmin;border:2px solid var(--film);
+  border-radius:50%;opacity:0;animation:ring 1.6s ease-out .15s forwards}
+.ring.r2{border-color:#EEF0F2;animation-delay:.45s}
+.flash{position:absolute;inset:0;background:#fff;opacity:0;z-index:2;animation:flash .45s ease-out 1.85s}
+
+@keyframes letter{to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes pulse{50%{transform:scale(1.5);color:#fff}}
+@keyframes tagIn{from{opacity:0;letter-spacing:.6em}to{opacity:1;letter-spacing:.3em}}
+@keyframes ring{0%{opacity:.9;transform:scale(.2)}100%{opacity:0;transform:scale(2.6)}}
+@keyframes flash{0%{opacity:0}15%{opacity:.85}100%{opacity:0}}
+@keyframes fadeOut{to{opacity:0;transform:scale(1.06)}}
+@keyframes openTop{to{transform:translateY(-101%)}}
+@keyframes openBot{to{transform:translateY(101%)}}
+@keyframes gone{to{visibility:hidden;pointer-events:none}}
+
+/* Hero text rises in after the splash */
+.hero h1,.hero p,.hero .btn,.strip{animation:heroIn .9s cubic-bezier(.2,.8,.2,1) backwards}
+.hero h1{animation-delay:2.7s}
+.hero p{animation-delay:2.85s}
+.hero .btn{animation-delay:3s}
+.strip{animation-delay:3.1s}
+@keyframes heroIn{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+
+@media(prefers-reduced-motion:reduce){
+  .splash{display:none}
+  .hero h1,.hero p,.hero .btn,.strip{animation:none}
+}
