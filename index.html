@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Laksh Lens – Photography Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@600;800&family=Instrument+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top">Laksh<span>.</span>Lens</a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu">Menu</button>
+    <ul id="menu">
+      <li><a class="link" href="#work">Work</a></li>
+      <li><a class="link" href="#about">About</a></li>
+      <li><a class="link" href="#services">Services</a></li>
+      <li><a class="link" href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <h1>Light, caught at the right second.</h1>
+      <p>Sunsets, flowers and quiet everyday moments, shot on the phone and edited honestly. Prints and shoots on request.</p>
+      <a class="btn" href="#work">See my work</a>
+      <a class="btn ghost" href="#contact">Book a shoot</a>
+      <div class="strip" aria-hidden="true"><div class="strip-track" id="track"></div></div>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="wrap">
+      <h2>Selected work</h2>
+      <p class="lead">Tap any photo to view it larger. Use the filters to browse by type.</p>
+      <div class="filters" id="filters" role="group" aria-label="Filter photos"></div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap about">
+      <div class="portrait" role="img" aria-label="Portrait placeholder of the photographer"></div>
+      <div>
+        <h2>Hi, I'm Laksh.</h2>
+        <p class="lead">I started with a borrowed camera in 2017 and never put it down. I shoot natural light, keep edits honest and deliver every gallery within a week.</p>
+        <div class="stats">
+          <div><b data-count="9">0</b><span>Years shooting</span></div>
+          <div><b data-count="240">0</b><span>Shoots done</span></div>
+          <div><b data-count="35">0</b><span>Cities visited</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="wrap">
+      <h2>Services</h2>
+      <p class="lead">Simple packages. Prices are a starting point and change with location and hours.</p>
+      <div class="cards">
+        <div class="card"><h3>Portrait session</h3><div class="price">₹4,999</div><p>1 hour, 1 location, 15 edited photos.</p></div>
+        <div class="card"><h3>Event coverage</h3><div class="price">₹14,999</div><p>Up to 4 hours, 100+ edited photos, online gallery.</p></div>
+        <div class="card"><h3>Wedding story</h3><div class="price">₹49,999</div><p>Full day, two photographers, album and prints.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <h2>Book a shoot</h2>
+      <p class="lead">Tell me what you have in mind. I reply within 24 hours.</p>
+      <form id="form" novalidate>
+        <label>Your name<input id="name" required autocomplete="name"></label>
+        <label>Email<input id="email" type="email" required autocomplete="email"></label>
+        <label>Shoot type
+          <select id="type"><option>Portrait</option><option>Event</option><option>Wedding</option><option>Other</option></select>
+        </label>
+        <label>Message<textarea id="note" required></textarea></label>
+        <button class="btn" type="submit">Send request</button>
+        <div class="msg" id="msg" role="status"></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap"><span>© <span id="yr"></span> Laksh Lens</span><span>laksh@example.com · @laksh.lens</span></div>
+</footer>
+
+<!-- Lightbox -->
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <button class="x" id="lbClose" aria-label="Close">✕</button>
+  <button class="pv" id="lbPrev" aria-label="Previous photo">‹</button>
+  <button class="nx" id="lbNext" aria-label="Next photo">›</button>
+  <div class="big" id="lbBig"></div>
+  <p id="lbCap"></p>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

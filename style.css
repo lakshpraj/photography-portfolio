@@ -1,0 +1,110 @@
+/* ============ CSS ============ */
+:root{
+  --bg:#EEF0F2; --surface:#FFFFFF; --ink:#1A2330; --muted:#5B6674;
+  --line:#CBD1D8; --accent:#0E5A5A; --accent-ink:#FFFFFF; --film:#E8742A;
+  --head:'Syne','Trebuchet MS',sans-serif;
+  --body:'Instrument Sans','Segoe UI',Arial,sans-serif;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#12171D; --surface:#1B222B; --ink:#E9EDF1; --muted:#9AA5B1;
+    --line:#2E3844; --accent:#4FB3AE; --accent-ink:#0B1416;
+  }
+}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--body)}
+img{max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--film);outline-offset:3px}
+.wrap{width:min(1120px,92%);margin-inline:auto}
+h1,h2,h3{font-family:var(--head);line-height:1.05;margin:0}
+h2{font-size:clamp(2rem,5vw,3rem);margin-bottom:.5rem}
+.lead{color:var(--muted);max-width:56ch;margin:0 0 2rem}
+section{padding:80px 0}
+
+/* Navbar */
+header.nav{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font:800 1.3rem var(--head);text-decoration:none}
+.logo span{color:var(--film)}
+.nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0}
+.nav a.link{text-decoration:none;font-weight:500;color:var(--muted)}
+.nav a.link:hover{color:var(--ink)}
+.menu-btn{display:none;background:none;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:8px 12px;font:inherit;cursor:pointer}
+@media(max-width:720px){
+  .menu-btn{display:block}
+  .nav ul{position:absolute;top:64px;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line);display:none}
+  .nav ul.open{display:flex}
+  .nav li a{display:block;padding:14px 4%}
+}
+
+/* Hero */
+.hero{padding:70px 0 40px}
+.hero h1{font-size:clamp(2.8rem,9vw,6.4rem);font-weight:800;letter-spacing:-.02em;max-width:12ch}
+.hero p{font-size:1.15rem;color:var(--muted);max-width:46ch;margin:1.2rem 0 1.8rem}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-ink);border:0;border-radius:999px;padding:14px 28px;font:600 1rem var(--body);text-decoration:none;cursor:pointer;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);margin-left:10px}
+
+/* Film strip under hero: the one memorable moment */
+.strip{margin-top:48px;background:#15191F;border-radius:6px;padding:22px 0;overflow:hidden;position:relative}
+.strip::before,.strip::after{content:"";position:absolute;left:0;right:0;height:8px;
+  background:repeating-linear-gradient(90deg,transparent 0 10px,#EEF0F2 10px 22px,transparent 22px 36px);opacity:.85}
+.strip::before{top:7px}.strip::after{bottom:7px}
+.strip-track{display:flex;gap:10px;width:max-content;animation:roll 40s linear infinite}
+.frame{width:210px;height:140px;border-radius:3px;flex:none;position:relative}
+.frame i{position:absolute;left:6px;bottom:4px;font:600 11px var(--body);color:var(--film);font-style:normal}
+@keyframes roll{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.strip-track{animation:none}html{scroll-behavior:auto}}
+
+/* Gallery */
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
+.chip{border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:9px 20px;border-radius:999px;font:500 .95rem var(--body);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{columns:3 260px;column-gap:18px}
+.shot{break-inside:avoid;margin:0 0 18px;background:var(--surface);padding:10px 10px 0;border:1px solid var(--line);border-radius:4px;cursor:pointer;display:block;width:100%;text-align:left;font:inherit;color:inherit}
+.shot .pic{border-radius:2px;width:100%;display:block;object-fit:cover}
+.shot figcaption{padding:10px 2px 12px;display:flex;justify-content:space-between;font-size:.92rem}
+.shot figcaption span{color:var(--muted)}
+.empty{color:var(--muted)}
+
+/* Lightbox */
+.lb{position:fixed;inset:0;background:rgba(10,14,18,.92);display:none;align-items:center;justify-content:center;z-index:50;padding:20px;flex-direction:column;gap:14px}
+.lb.show{display:flex}
+.lb .big{width:min(900px,100%);height:min(70vh,640px);border-radius:4px;object-fit:contain}
+.lb p{color:#E9EDF1;margin:0}
+.lb button{position:absolute;background:#ffffff22;color:#fff;border:0;border-radius:50%;width:48px;height:48px;font-size:22px;cursor:pointer}
+.lb .x{top:calc(16px + env(safe-area-inset-top,0px));right:16px}
+.lb .pv{left:12px;top:50%}.lb .nx{right:12px;top:50%}
+
+/* About */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.portrait{aspect-ratio:4/5;border-radius:4px;background:
+  radial-gradient(circle at 50% 38%,#F0C9A0 0 16%,transparent 17%),
+  radial-gradient(ellipse at 50% 85%,#2B4C5C 0 34%,transparent 35%),
+  linear-gradient(160deg,#9BB8C4,#E8B98E)}
+.stats{display:flex;gap:34px;margin-top:24px}
+.stats b{display:block;font:800 2rem var(--head)}
+.stats span{color:var(--muted);font-size:.9rem}
+@media(max-width:760px){.about{grid-template-columns:1fr}}
+
+/* Services */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:26px}
+.card h3{font-size:1.4rem;margin-bottom:.4rem}
+.card .price{font:800 1.5rem var(--head);color:var(--accent);margin:.6rem 0}
+.card p{margin:0;color:var(--muted)}
+
+/* Contact */
+form{display:grid;gap:16px;max-width:560px}
+label{font-weight:500;display:grid;gap:6px}
+input,textarea,select{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px}
+textarea{min-height:120px;resize:vertical}
+.msg{min-height:1.5em;font-weight:500}
+.msg.ok{color:var(--accent)}.msg.err{color:#C2402A}
+footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:.92rem}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
