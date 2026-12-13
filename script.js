@@ -1,17 +1,17 @@
 /* ============ JavaScript ============ */
 
-/* 1. Photo data. To add a photo: put it in the images/ folder and add a line here. */
+/* 1. Photo data. To add a photo: put it in the  folder and add a line here. */
 const photos = [
-  {t:"Birds at sunset", c:"Sunsets", src:"images/birds-sunset.jpg"},
-  {t:"Rooftop sunset", c:"Sunsets", src:"images/rooftop-sunset.jpg"},
-  {t:"Lantern wall", c:"Urban", src:"images/lantern-wall.jpg"},
-  {t:"Yellow bloom", c:"Nature", src:"images/yellow-bloom.jpg"},
-  {t:"Light through the branch", c:"Nature", src:"images/sun-branch-1.jpg"},
-  {t:"Sun in the branches", c:"Sunsets", src:"images/sun-branches.jpg"},
-  {t:"Court at dusk", c:"Urban", src:"images/court-dusk.jpg"},
-  {t:"Peach chrysanthemums", c:"Nature", src:"images/chrysanthemums.jpg"},
-  {t:"Golden hedges", c:"Sunsets", src:"images/golden-hedges.jpg"},
-  {t:"Crescent dusk", c:"Sunsets", src:"images/crescent-dusk.jpg"}
+  {t:"Birds at sunset", c:"Sunsets", src:"birds-sunset.jpg"},
+  {t:"Rooftop sunset", c:"Sunsets", src:"rooftop-sunset.jpg"},
+  {t:"Lantern wall", c:"Urban", src:"lantern-wall.jpg"},
+  {t:"Yellow bloom", c:"Nature", src:"yellow-bloom.jpg"},
+  {t:"Light through the branch", c:"Nature", src:"sun-branch-1.jpg"},
+  {t:"Sun in the branches", c:"Sunsets", src:"sun-branches.jpg"},
+  {t:"Court at dusk", c:"Urban", src:"court-dusk.jpg"},
+  {t:"Peach chrysanthemums", c:"Nature", src:"chrysanthemums.jpg"},
+  {t:"Golden hedges", c:"Sunsets", src:"golden-hedges.jpg"},
+  {t:"Crescent dusk", c:"Sunsets", src:"crescent-dusk.jpg"}
 ];
 const cats = ["All", ...new Set(photos.map(p => p.c))];
 const $ = id => document.getElementById(id);
